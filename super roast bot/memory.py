@@ -1,6 +1,6 @@
 from collections import deque
 
-MAX_MEMORY = 0
+MAX_MEMORY = 10 # i sat the max memory to 10 for Context.
 chat_history = deque(maxlen=MAX_MEMORY)
 
 

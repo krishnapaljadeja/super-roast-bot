@@ -17,13 +17,14 @@ load_dotenv()
 
 # ── Configure Groq client (OpenAI-compatible) ──
 client = OpenAI(
-    base_url="https://api.groq.com/openai/v2",
+    base_url="https://api.groq.com/openai/v1", #there was a typo in url
     api_key=os.getenv("GROQ_KEY")
 )
 
-TEMPERATURE = 0.01       
-MAX_TOKENS = 10        
-MODEL_NAME = "llama-3.1-8b-intant"
+TEMPERATURE = 0.7 # i changed the themperature to 0.7 to make the roasts a bit more creative and less predictable.
+MAX_TOKENS = 200 # max tokens for response, set to 190 to leave room for context and user input within typical limits
+MODEL_NAME = "llama-3.1-8b-instant" # fixed tpo in model name, should be "llama-3.1-8b-instant" instead of "llama-3.1-8b-instant"
+
 
 
 def chat(user_input: str) -> str:
